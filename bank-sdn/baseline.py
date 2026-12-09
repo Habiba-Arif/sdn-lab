@@ -8,7 +8,7 @@ import re
 
 from mininet.log import setLogLevel
 
-from bank_topo import HOSTS, build
+from bank_topo import HOSTS, build, disable_offload
 
 PAIRS = [('h1', 'h2'), ('h1', 'h4'), ('h1', 'h7'),
          ('h2', 'h4'), ('h4', 'h7'),
@@ -25,33 +25,44 @@ def ping_stats(out):
             rtt.group(1) + ' ms' if rtt else 'n/a')
 
 
+def iperf_mbps(src, dst):
+    dst.cmd('pkill -f "iperf -s"')
+    dst.cmd('iperf -s > /dev/null 2>&1 &')
+    src.cmd('sleep 1')
+    out = src.cmd('timeout 20 iperf -c %s -t 5 -f m' % dst.IP())
+    dst.cmd('pkill -f "iperf -s"')
+    m = re.findall(r'([\d.]+) Mbits/sec', out)
+    return (m[-1] + ' Mbits/sec') if m else 'no result'
+
+
 if __name__ == '__main__':
     setLogLevel('info')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     net = build()
     net.start()
-    lines = ['Phase 0 baseline  %s' % datetime.datetime.now(), '']
+    try:
+        disable_offload(net)
+        lines = ['Phase 0 baseline  %s' % datetime.datetime.now(), '']
 
-    print('*** Warm-up (lets the learning switches learn MACs)')
-    drop = net.pingAll()
-    lines.append('pingall dropped: %s%%' % drop)
-    lines.append('')
-    lines.append('%-10s %-10s %-8s %-12s %s' %
-                 ('src', 'dst', 'loss', 'avg RTT', 'iperf TCP'))
+        print('*** Warm-up (lets the learning switches learn MACs)')
+        drop = net.pingAll()
+        lines.append('pingall dropped: %s%%' % drop)
+        lines.append('')
+        lines.append('%-10s %-10s %-8s %-12s %s' %
+                     ('src', 'dst', 'loss', 'avg RTT', 'iperf TCP'))
 
-    for a, b in PAIRS:
-        src, dst = net.get(a), net.get(b)
-        out = src.cmd('ping -c 5 %s' % dst.IP())
-        loss, rtt = ping_stats(out)
-        try:
-            bw = net.iperf((src, dst), seconds=5)[-1]
-        except Exception as e:
-            bw = 'error: %s' % e
-        lines.append('%-10s %-10s %-8s %-12s %s' % (a, b, loss, rtt, bw))
+        for a, b in PAIRS:
+            src, dst = net.get(a), net.get(b)
+            print('*** Testing %s -> %s' % (a, b))
+            out = src.cmd('ping -c 5 %s' % dst.IP())
+            loss, rtt = ping_stats(out)
+            bw = iperf_mbps(src, dst)
+            lines.append('%-10s %-10s %-8s %-12s %s' % (a, b, loss, rtt, bw))
 
-    result = '\n'.join(lines)
-    print('\n' + result)
-    with open(OUT, 'w') as f:
-        f.write(result + '\n')
-    print('\nSaved to %s' % OUT)
-    net.stop()
+        result = '\n'.join(lines)
+        print('\n' + result)
+        with open(OUT, 'w') as f:
+            f.write(result + '\n')
+        print('\nSaved to %s' % OUT)
+    finally:
+        net.stop()

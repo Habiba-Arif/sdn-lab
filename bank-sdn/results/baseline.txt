@@ -1,0 +1,13 @@
+Phase 0 baseline  2026-12-09 13:39:12.382825
+
+pingall dropped: 0.0%
+
+src        dst        loss     avg RTT      iperf TCP
+h1         h2         0%       25.079 ms    91.9 Mbits/sec
+h1         h4         0%       35.152 ms    90.7 Mbits/sec
+h1         h7         0%       35.308 ms    91.0 Mbits/sec
+h2         h4         0%       35.090 ms    91.0 Mbits/sec
+h4         h7         0%       45.721 ms    89.9 Mbits/sec
+h5         h2         0%       36.844 ms    91.0 Mbits/sec
+h6         h3         0%       35.277 ms    90.0 Mbits/sec
+h8         h2         0%       35.066 ms    91.0 Mbits/sec

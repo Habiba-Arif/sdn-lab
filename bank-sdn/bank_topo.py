@@ -50,9 +50,17 @@ def build():
     return net
 
 
+def disable_offload(net):
+    """Userspace OVS forwards TCP with blank checksums; turn offload off.
+    Without this, TCP (iperf, curl, HTTPS) fails while ping still works."""
+    for h in net.hosts:
+        h.cmd('ethtool -K %s-eth0 tx off rx off' % h.name)
+
+
 if __name__ == '__main__':
     setLogLevel('info')
     net = build()
     net.start()
+    disable_offload(net)
     CLI(net)
     net.stop()
