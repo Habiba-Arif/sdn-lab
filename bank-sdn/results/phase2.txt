@@ -1,0 +1,71 @@
+Phase 2 policy test  2026-12-10 10:40:39.442909
+
+ICMP matrix (ordered pairs)
+src  dst  src seg     dst seg     expected  actual   result
+h1   h2   Staff       Payment     allow     allow    PASS
+h1   h3   Staff       Remittance  allow     allow    PASS
+h1   h4   Staff       ATM         block     block    PASS
+h1   h5   Staff       Guest       block     block    PASS
+h1   h6   Staff       Remittance  block     block    PASS
+h1   h7   Staff       ATM         block     block    PASS
+h1   h8   Staff       Guest       block     block    PASS
+h2   h1   Payment     Staff       allow     allow    PASS
+h2   h3   Payment     Remittance  allow     allow    PASS
+h2   h4   Payment     ATM         allow     allow    PASS
+h2   h5   Payment     Guest       block     block    PASS
+h2   h6   Payment     Remittance  block     block    PASS
+h2   h7   Payment     ATM         allow     allow    PASS
+h2   h8   Payment     Guest       block     block    PASS
+h3   h1   Remittance  Staff       allow     allow    PASS
+h3   h2   Remittance  Payment     allow     allow    PASS
+h3   h4   Remittance  ATM         block     block    PASS
+h3   h5   Remittance  Guest       block     block    PASS
+h3   h6   Remittance  Remittance  block     block    PASS
+h3   h7   Remittance  ATM         block     block    PASS
+h3   h8   Remittance  Guest       block     block    PASS
+h4   h1   ATM         Staff       block     block    PASS
+h4   h2   ATM         Payment     allow     allow    PASS
+h4   h3   ATM         Remittance  block     block    PASS
+h4   h5   ATM         Guest       block     block    PASS
+h4   h6   ATM         Remittance  block     block    PASS
+h4   h7   ATM         ATM         allow     allow    PASS
+h4   h8   ATM         Guest       block     block    PASS
+h5   h1   Guest       Staff       block     block    PASS
+h5   h2   Guest       Payment     block     block    PASS
+h5   h3   Guest       Remittance  block     block    PASS
+h5   h4   Guest       ATM         block     block    PASS
+h5   h6   Guest       Remittance  block     block    PASS
+h5   h7   Guest       ATM         block     block    PASS
+h5   h8   Guest       Guest       allow     allow    PASS
+h6   h1   Remittance  Staff       block     block    PASS
+h6   h2   Remittance  Payment     block     block    PASS
+h6   h3   Remittance  Remittance  block     block    PASS
+h6   h4   Remittance  ATM         block     block    PASS
+h6   h5   Remittance  Guest       block     block    PASS
+h6   h7   Remittance  ATM         block     block    PASS
+h6   h8   Remittance  Guest       block     block    PASS
+h7   h1   ATM         Staff       block     block    PASS
+h7   h2   ATM         Payment     allow     allow    PASS
+h7   h3   ATM         Remittance  block     block    PASS
+h7   h4   ATM         ATM         allow     allow    PASS
+h7   h5   ATM         Guest       block     block    PASS
+h7   h6   ATM         Remittance  block     block    PASS
+h7   h8   ATM         Guest       block     block    PASS
+h8   h1   Guest       Staff       block     block    PASS
+h8   h2   Guest       Payment     block     block    PASS
+h8   h3   Guest       Remittance  block     block    PASS
+h8   h4   Guest       ATM         block     block    PASS
+h8   h5   Guest       Guest       allow     allow    PASS
+h8   h6   Guest       Remittance  block     block    PASS
+h8   h7   Guest       ATM         block     block    PASS
+
+TCP tests
+Remittance terminal -> gateway :443      expected allow  actual allow  PASS
+Remittance terminal -> gateway :8080     expected block  actual block  PASS
+Staff -> Payment                         expected allow  actual allow  PASS
+ATM -> Payment                           expected allow  actual allow  PASS
+Guest -> Payment                         expected block  actual block  PASS
+Guest -> Remittance gateway :443         expected block  actual block  PASS
+
+ICMP: 56/56 PASS
+TCP:  6/6 PASS
