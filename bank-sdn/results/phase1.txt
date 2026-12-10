@@ -1,0 +1,11 @@
+Phase 1 (bank_controller.py)  2026-12-10 09:57:26.377958
+
+pingall dropped: 0.0%
+
+src        dst        loss     avg RTT      iperf TCP
+h2         h1         0%       24.950 ms    91.9 Mbits/sec
+h2         h4         0%       35.452 ms    90.9 Mbits/sec
+h2         h7         0%       35.159 ms    90.8 Mbits/sec
+h3         h6         0%       35.211 ms    90.7 Mbits/sec
+h5         h2         0%       35.241 ms    91.3 Mbits/sec
+h8         h2         0%       35.150 ms    91.0 Mbits/sec
