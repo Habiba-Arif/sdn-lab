@@ -1,0 +1,16 @@
+Phase 6 rollback test  2026-12-12 23:02:10.970774
+
+R1  Guest h5 forging Staff h1 (anti-spoofing rolled back)
+    request packets at source port s4-eth4  : 3
+    request packets at dest port   s3-eth3  : 3
+    expected: reach dest -> PASS
+    decoded (source port):
+      1 0.000000000   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x3676, seq=1/256, ttl=64
+      2 1.007673444   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x3676, seq=2/512, ttl=64
+      3 2.031684239   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x3676, seq=3/768, ttl=64
+    decoded (dest port):
+      1 0.000000000   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x3676, seq=1/256, ttl=64
+      3 1.005954208   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x3676, seq=2/512, ttl=64
+      5 2.029835922   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x3676, seq=3/768, ttl=64
+
+TOTAL: 1/1 PASS

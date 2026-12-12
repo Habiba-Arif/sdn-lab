@@ -1,0 +1,14 @@
+Phase 6 isolation evidence  2026-12-12 22:38:32.584229
+
+A1  Guest -> Payment (ping)                             
+    request packets at source port s4-eth4  : 3
+    request packets at dest port   s3-eth3  : 0
+    expected: blocked   -> PASS
+    decoded (source port):
+      1 0.000000000  10.11.30.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x5f50, seq=1/256, ttl=64
+      2 1.015143195  10.11.30.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x5f50, seq=2/512, ttl=64
+      3 2.039137910  10.11.30.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x5f50, seq=3/768, ttl=64
+    decoded (dest port):
+      (no packets)
+
+TOTAL: 1/1 PASS

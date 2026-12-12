@@ -1,0 +1,78 @@
+Phase 6 isolation evidence  2026-12-12 22:40:16.396105
+
+A1  Guest -> Payment (ping)                             
+    request packets at source port s4-eth4  : 3
+    request packets at dest port   s3-eth3  : 0
+    expected: blocked   -> PASS
+    decoded (source port):
+      1 0.000000000  10.11.30.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x05be, seq=1/256, ttl=64
+      2 1.007947095  10.11.30.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x05be, seq=2/512, ttl=64
+      3 2.031968239  10.11.30.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x05be, seq=3/768, ttl=64
+    decoded (dest port):
+      (no packets)
+
+A2  Staff -> Payment (ping, control)                    
+    request packets at source port s2-eth3  : 3
+    request packets at dest port   s3-eth3  : 3
+    expected: reach dest -> PASS
+    decoded (source port):
+      1 0.000000000   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x5826, seq=1/256, ttl=64
+      3 0.997227187   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x5826, seq=2/512, ttl=64
+      5 1.998406346   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x5826, seq=3/768, ttl=64
+    decoded (dest port):
+      1 0.000000000   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x5826, seq=1/256, ttl=64
+      3 0.997315333   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x5826, seq=2/512, ttl=64
+      5 1.998490242   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x5826, seq=3/768, ttl=64
+
+A3  Guest h5 forging Staff h1 source IP (ping)          
+    request packets at source port s4-eth4  : 3
+    request packets at dest port   s3-eth3  : 0
+    expected: blocked   -> PASS
+    decoded (source port):
+      1 0.000000000   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x117a, seq=1/256, ttl=64
+      2 1.010985139   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x117a, seq=2/512, ttl=64
+      3 2.035028977   10.1.20.11 → 10.2.40.11   ICMP 98 Echo (ping) request  id=0x117a, seq=3/768, ttl=64
+    decoded (dest port):
+      (no packets)
+
+B1  Guest -> Payment (TCP 8000)                         
+    request packets at source port s4-eth4  : 3
+    request packets at dest port   s3-eth3  : 0
+    expected: blocked   -> PASS
+    decoded (source port):
+      1 0.000000000  10.11.30.11 → 10.2.40.11   TCP 74 45082 → 8000 [SYN] Seq=0 Win=42340 Len=0 MSS=1460 SACK_PERM=1 TSval=1467861662 TSecr=0 WS=512
+      2 1.019973153  10.11.30.11 → 10.2.40.11   TCP 74 [TCP Retransmission] [TCP Port numbers reused] 45082 → 8000 [SYN] Seq=0 Win=42340 Len=0 MSS=1460 SACK_PERM=1 TSval=1467862682 TSecr=0 WS=512
+      3 2.043938654  10.11.30.11 → 10.2.40.11   TCP 74 [TCP Retransmission] [TCP Port numbers reused] 45082 → 8000 [SYN] Seq=0 Win=42340 Len=0 MSS=1460 SACK_PERM=1 TSval=1467863706 TSecr=0 WS=512
+    decoded (dest port):
+      (no packets)
+
+B2  ATM -> Payment (TCP 8000, control)                  
+    request packets at source port s4-eth3  : 1
+    request packets at dest port   s3-eth3  : 1
+    expected: reach dest -> PASS
+    decoded (source port):
+      1 0.000000000  10.11.10.11 → 10.2.40.11   TCP 74 52948 → 8000 [SYN] Seq=0 Win=42340 Len=0 MSS=1460 SACK_PERM=1 TSval=1453938328 TSecr=0 WS=512
+    decoded (dest port):
+      1 0.000000000  10.11.10.11 → 10.2.40.11   TCP 74 52948 → 8000 [SYN] Seq=0 Win=42340 Len=0 MSS=1460 SACK_PERM=1 TSval=1453938328 TSecr=0 WS=512
+
+C1  Remittance terminal -> gateway :443                 
+    request packets at source port s4-eth5  : 1
+    request packets at dest port   s3-eth4  : 1
+    expected: reach dest -> PASS
+    decoded (source port):
+      1 0.000000000  10.11.50.11 → 10.2.50.11   TCP 74 39806 → 443 [SYN] Seq=0 Win=42340 Len=0 MSS=1460 SACK_PERM=1 TSval=1818158514 TSecr=0 WS=512
+    decoded (dest port):
+      1 0.000000000  10.11.50.11 → 10.2.50.11   TCP 74 39806 → 443 [SYN] Seq=0 Win=42340 Len=0 MSS=1460 SACK_PERM=1 TSval=1818158514 TSecr=0 WS=512
+
+C2  Remittance terminal -> gateway :8080                
+    request packets at source port s4-eth5  : 3
+    request packets at dest port   s3-eth4  : 0
+    expected: blocked   -> PASS
+    decoded (source port):
+      1 0.000000000  10.11.50.11 → 10.2.50.11   TCP 74 38282 → 8080 [SYN] Seq=0 Win=42340 Len=0 MSS=1460 SACK_PERM=1 TSval=1818162628 TSecr=0 WS=512
+      2 1.012283611  10.11.50.11 → 10.2.50.11   TCP 74 [TCP Retransmission] [TCP Port numbers reused] 38282 → 8080 [SYN] Seq=0 Win=42340 Len=0 MSS=1460 SACK_PERM=1 TSval=1818163641 TSecr=0 WS=512
+      3 2.036199259  10.11.50.11 → 10.2.50.11   TCP 74 [TCP Retransmission] [TCP Port numbers reused] 38282 → 8080 [SYN] Seq=0 Win=42340 Len=0 MSS=1460 SACK_PERM=1 TSval=1818164665 TSecr=0 WS=512
+    decoded (dest port):
+      (no packets)
+
+TOTAL: 7/7 PASS

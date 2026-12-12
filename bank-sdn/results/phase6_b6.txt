@@ -1,0 +1,20 @@
+Phase 6 B6 onboarding test  2026-12-12 22:56:00.954771
+
+round  B6 isolated before?    onboarding time    production loss (h4->h2)
+1      yes                    0.71 s             0/120 lost
+2      yes                    0.70 s             0/120 lost
+3      yes                    0.60 s             0/120 lost
+
+Connectivity after onboarding B6 (ICMP)
+src   dst   expected  actual    result
+h15   h2    allow     allow     PASS
+h2    h15   allow     allow     PASS
+h15   h4    allow     allow     PASS
+h16   h10   allow     allow     PASS
+h16   h2    block     block     PASS
+h15   h1    block     block     PASS
+h4    h2    allow     allow     PASS
+Probes: 7/7 PASS
+
+Onboarding time over 3 rounds: min 0.60 s, avg 0.67 s, max 0.71 s
+Operator actions: 1 configuration change (add "B6" to branches.json); 0 devices logged into
