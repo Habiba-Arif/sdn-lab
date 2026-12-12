@@ -1,0 +1,69 @@
+Phase 5 security test  2026-12-12 21:59:48.143138
+
+1. Segmentation and port-level ACLs (secured pipeline)
+   policy-allowed pairs reachable                   PASS (14/14)
+   Guest h5 -> Payment h2 blocked                   PASS 
+   remittance terminal -> gateway :443 allowed      PASS 
+   remittance terminal -> gateway :8080 blocked     PASS 
+
+2. Anti-spoofing
+   legitimate h5 -> h8 works                        PASS 
+   unbound source IP from h5 dropped                PASS 
+   h5 impersonating Staff h1 (-> Payment) dropped   PASS 
+   spoof drop counters on s4 (priority 125)         PASS (0 -> 4 packets)
+
+3. Remittance protection (Guest flood vs remittance TCP, single-path mode)
+   remittance TCP alone                        47.5 Mbits/sec
+   with Guest 60 Mbps flood, no limit           0.1 Mbits/sec
+   with Guest 60 Mbps flood, 10 Mbps limit     38.3 Mbits/sec
+   Guest limit protects remittance throughput       PASS 
+   meter stats on s4:
+     OFPST_METER reply (OF1.3) (xid=0x2):
+     meter:1 flow_count:12 packet_in_count:74905 byte_in_count:113255046 duration:99.006s bands:
+     0: packet_count:63245 byte_count:95626440
+
+4. Flood detection and quarantine (attacker h8, 30 Mbps of 64-byte UDP)
+   FLOOD_DETECTED logged for h8                     PASS 
+   h8 quarantined (drop rule on s5)                 PASS 
+   quarantine lifted automatically                  PASS (about 51 s later)
+
+5. Port-scan detection and quarantine (attacker h5 scans h8, ports 1-100)
+   scanned 100 ports of 10.12.30.11 in 17.4 s, open: none
+   SCAN_DETECTED logged for h5                      PASS 
+   h5 quarantined (drop rule on s4)                 PASS 
+   h5 -> h8 blocked while quarantined               PASS 
+   quarantine lifted automatically                  PASS (about 40 s later)
+   h5 -> h8 works again after the lift              PASS 
+
+6. Audit log entries written during this test
+   2026-12-12 22:00:02 | ACL_BLOCKED       | src=10.11.30.11 dst=10.2.40.11 +1 packets (s4)
+   2026-12-12 22:00:04 | ACL_BLOCKED       | src=10.11.30.11 dst=10.2.40.11 +1 packets (s4)
+   2026-12-12 22:00:06 | ACL_BLOCKED       | src=10.11.50.11 dst=10.2.50.11 +1 packets (s4)
+   2026-12-12 22:00:08 | ACL_BLOCKED       | src=10.11.50.11 dst=10.2.50.11 +1 packets (s4)
+   2026-12-12 22:00:10 | ACL_BLOCKED       | src=10.11.50.11 dst=10.2.50.11 +1 packets (s4)
+   2026-12-12 22:00:12 | SPOOF_BLOCKED     | host port 4 sent a forged identity +2 packets (s4)
+   2026-12-12 22:00:14 | SPOOF_BLOCKED     | host port 4 sent a forged identity +2 packets (s4)
+   2026-12-12 22:00:31 | POLICY_CHANGE     | Guest rate limit now off
+   2026-12-12 22:00:55 | POLICY_CHANGE     | Guest rate limit now 10000 kbps
+   2026-12-12 22:01:20 | FLOOD_DETECTED    | src=10.12.30.11 42693 packets/s on s5 port 4
+   2026-12-12 22:01:20 | QUARANTINE        | src=10.12.30.11 dropped on all leaf switches for 60 s
+   2026-12-12 22:01:22 | QUARANTINE_DROP   | src=10.12.30.11 +2483 packets (s4)
+   2026-12-12 22:01:24 | QUARANTINE_DROP   | src=10.12.30.11 +119587 packets (s5)
+   2026-12-12 22:01:26 | QUARANTINE_DROP   | src=10.12.30.11 +57420 packets (s5)
+   2026-12-12 22:01:28 | QUARANTINE_DROP   | src=10.12.30.11 +104 packets (s5)
+   2026-12-12 22:02:20 | QUARANTINE_LIFTED | src=10.12.30.11 (timeout expired)
+   2026-12-12 22:02:21 | SCAN_DETECTED     | src=10.11.30.11 15 distinct TCP ports in 10 s
+   2026-12-12 22:02:21 | QUARANTINE        | src=10.11.30.11 dropped on all leaf switches for 60 s
+   2026-12-12 22:02:24 | QUARANTINE_DROP   | src=10.11.30.11 +10 packets (s4)
+   2026-12-12 22:02:26 | QUARANTINE_DROP   | src=10.11.30.11 +10 packets (s4)
+   2026-12-12 22:02:28 | QUARANTINE_DROP   | src=10.11.30.11 +10 packets (s4)
+   2026-12-12 22:02:30 | QUARANTINE_DROP   | src=10.11.30.11 +10 packets (s4)
+   2026-12-12 22:02:32 | QUARANTINE_DROP   | src=10.11.30.11 +10 packets (s4)
+   2026-12-12 22:02:34 | QUARANTINE_DROP   | src=10.11.30.11 +10 packets (s4)
+   2026-12-12 22:02:36 | QUARANTINE_DROP   | src=10.11.30.11 +10 packets (s4)
+   2026-12-12 22:02:38 | QUARANTINE_DROP   | src=10.11.30.11 +8 packets (s4)
+   2026-12-12 22:02:40 | QUARANTINE_DROP   | src=10.11.30.11 +1 packets (s4)
+   2026-12-12 22:02:42 | QUARANTINE_DROP   | src=10.11.30.11 +1 packets (s4)
+   2026-12-12 22:03:21 | QUARANTINE_LIFTED | src=10.11.30.11 (timeout expired)
+
+TOTAL: 17/17 checks PASS
