@@ -1,0 +1,19 @@
+Phase 4 ECMP / failure test  2026-12-12 11:32:17.308096
+
+1. Reachability: 14/14 policy-allowed pairs reachable
+   h5 -> h2 (must be blocked): blocked, PASS
+   h8 -> h3 (must be blocked): blocked, PASS
+
+2. Throughput and link utilization (h1,h4,h7 -> h2, 3 x 4 parallel TCP flows, 10 s)
+   mode=single aggregate 51.7 Mbits/sec | s3 uplink share: spine s1 100%, spine s6 0% (bytes 71543458 / 70)
+   mode=ecmp   aggregate 105.2 Mbits/sec | s3 uplink share: spine s1 51%, spine s6 49% (bytes 73596046 / 71130296)
+
+3. Link failure (stream: 300 pings, one every 20 ms; busiest h1 uplink is cut 2 s in)
+   mode=single cut s2<->s1: 3/300 pings lost, estimated outage 60 ms, reachable after restore: True
+   mode=ecmp   cut s2<->s6: 2/300 pings lost, estimated outage 40 ms, reachable after restore: True
+
+4. Switch failure (spine s1: all 4 of its links cut 2 s in; ECMP mode)
+   h1 -> h2: 0/300 pings lost, estimated outage 0 ms
+   h4 -> h2: 4/300 pings lost, estimated outage 80 ms
+   h7 -> h2: 0/300 pings lost, estimated outage 0 ms
+   all paths reachable after restore: True
