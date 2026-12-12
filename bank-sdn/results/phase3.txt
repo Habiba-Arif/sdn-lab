@@ -1,0 +1,94 @@
+Phase 3 branch onboarding test  2026-12-12 10:38:30.423070
+
+== Stage A: no branch onboarded (legacy edge)   (onboarded: none)
+src   dst   expected  actual    result
+h1    h2    allow     allow     PASS
+h4    h2    block     block     PASS
+h7    h2    block     block     PASS
+h9    h2    block     block     PASS
+h11   h2    block     block     PASS
+h13   h2    block     block     PASS
+h4    h7    block     block     PASS
+h4    h9    block     block     PASS
+h7    h11   block     block     PASS
+h9    h13   block     block     PASS
+h5    h2    block     block     PASS
+h6    h3    block     block     PASS   (TCP 443, remittance)
+Stage result: 12/12 PASS
+
+== Stage B: pilot B1   (onboarded: B1)
+src   dst   expected  actual    result
+h1    h2    allow     allow     PASS
+h4    h2    allow     allow     PASS
+h7    h2    block     block     PASS
+h9    h2    block     block     PASS
+h11   h2    block     block     PASS
+h13   h2    block     block     PASS
+h4    h7    block     block     PASS
+h4    h9    block     block     PASS
+h7    h11   block     block     PASS
+h9    h13   block     block     PASS
+h5    h2    block     block     PASS
+h6    h3    allow     allow     PASS   (TCP 443, remittance)
+Stage result: 12/12 PASS
+
+== Stage C: add B2   (onboarded: B1, B2)
+src   dst   expected  actual    result
+h1    h2    allow     allow     PASS
+h4    h2    allow     allow     PASS
+h7    h2    allow     allow     PASS
+h9    h2    block     block     PASS
+h11   h2    block     block     PASS
+h13   h2    block     block     PASS
+h4    h7    allow     allow     PASS
+h4    h9    block     block     PASS
+h7    h11   block     block     PASS
+h9    h13   block     block     PASS
+h5    h2    block     block     PASS
+h6    h3    allow     allow     PASS   (TCP 443, remittance)
+Stage result: 12/12 PASS
+
+== Stage D: add B3-B5 (group)   (onboarded: B1, B2, B3, B4, B5)
+src   dst   expected  actual    result
+h1    h2    allow     allow     PASS
+h4    h2    allow     allow     PASS
+h7    h2    allow     allow     PASS
+h9    h2    allow     allow     PASS
+h11   h2    allow     allow     PASS
+h13   h2    allow     allow     PASS
+h4    h7    allow     allow     PASS
+h4    h9    allow     allow     PASS
+h7    h11   allow     allow     PASS
+h9    h13   allow     allow     PASS
+h5    h2    block     block     PASS
+h6    h3    allow     allow     PASS   (TCP 443, remittance)
+Stage result: 12/12 PASS
+
+== Stage E: rollback B1   (onboarded: B2, B3, B4, B5)
+src   dst   expected  actual    result
+h1    h2    allow     allow     PASS
+h4    h2    block     block     PASS
+h7    h2    allow     allow     PASS
+h9    h2    allow     allow     PASS
+h11   h2    allow     allow     PASS
+h13   h2    allow     allow     PASS
+h4    h7    block     block     PASS
+h4    h9    block     block     PASS
+h7    h11   allow     allow     PASS
+h9    h13   allow     allow     PASS
+h5    h2    block     block     PASS
+h6    h3    block     block     PASS   (TCP 443, remittance)
+Stage result: 12/12 PASS
+
+Cutover time (file edit -> connectivity changes)
+B: pilot B1                        h4 -> h2  1.2 s
+C: add B2                          h7 -> h2  2.4 s
+D: add B3-B5 (group)               h9 -> h2  2.4 s
+E: rollback B1                     h4 -> h2  2.0 s
+
+Background ping on an onboarded branch during cutover
+C: add B2                          h4 -> h2  loss during cutover: 0%
+D: add B3-B5 (group)               h4 -> h2  loss during cutover: 0%
+E: rollback B1                     h7 -> h2  loss during cutover: 0%
+
+TOTAL: 60/60 PASS
