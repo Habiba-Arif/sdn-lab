@@ -1,0 +1,7 @@
+h1 iperf3 -c 10.0.0.3 -p 5201 -u -b 5M -t 15 > /tmp/udp.txt &
+h2 iperf3 -c 10.0.0.3 -p 5202 -t 15 > /tmp/tcp.txt &
+h1 ping -c 15 10.0.0.3 > /tmp/ping.txt
+h1 sleep 3
+h1 tail -n 5 /tmp/udp.txt
+h1 tail -n 5 /tmp/tcp.txt
+h1 tail -n 3 /tmp/ping.txt
