@@ -1,0 +1,26 @@
+=== Connectivity (permitted paths) ===
+[PASS] expected=reachable actual=reachable host -> A web (published port 8081)
+[PASS] expected=reachable actual=reachable host -> B web (published port 8082)
+[PASS] expected=reachable actual=reachable A: web -> app (DNS name a-app:8080)
+[PASS] expected=reachable actual=reachable A: app -> db  (DNS name a-db:6379)
+[PASS] expected=reachable actual=reachable B: web -> app (DNS name b-app:8080)
+[PASS] expected=reachable actual=reachable B: app -> db  (DNS name b-db:6379)
+[PASS] expected=reachable actual=reachable monitor -> A web (10.77.1.10)
+[PASS] expected=reachable actual=reachable monitor -> B web (10.77.3.10)
+[PASS] expected=reachable actual=reachable end-to-end A: host -> web -> app -> db
+[PASS] expected=reachable actual=reachable end-to-end B: host -> web -> app -> db
+
+=== Isolation (paths that must be blocked) ===
+[PASS] expected=blocked   actual=blocked   A web -> B web (cross-tenant, HTTP)
+[PASS] expected=blocked   actual=blocked   B web -> A web (cross-tenant, HTTP)
+[PASS] expected=blocked   actual=blocked   A app -> B app (cross-tenant, ICMP)
+[PASS] expected=blocked   actual=blocked   A app -> B db  (cross-tenant, Redis)
+[PASS] expected=blocked   actual=blocked   B app -> A db  (cross-tenant, Redis)
+[PASS] expected=blocked   actual=blocked   A web -> A db  (tier skipping, Redis)
+[PASS] expected=blocked   actual=blocked   B web -> B db  (tier skipping, Redis)
+[PASS] expected=blocked   actual=blocked   monitor -> A db (monitor sees web tiers only)
+[PASS] expected=blocked   actual=blocked   monitor -> B db (monitor sees web tiers only)
+[PASS] expected=blocked   actual=blocked   A db -> Internet (internal network)
+[PASS] expected=blocked   actual=blocked   B db -> Internet (internal network)
+
+RESULT: 21 passed, 0 failed

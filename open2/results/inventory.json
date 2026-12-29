@@ -1,0 +1,43 @@
+{
+  "running_containers": 7,
+  "networks": [
+    {
+      "name": "a_back",
+      "subnet": "10.77.2.0/24",
+      "internal": true,
+      "containers": {
+        "a-app": "10.77.2.10",
+        "a-db": "10.77.2.20"
+      }
+    },
+    {
+      "name": "a_front",
+      "subnet": "10.77.1.0/24",
+      "internal": false,
+      "containers": {
+        "monitor": "10.77.1.50",
+        "a-app": "10.77.1.20",
+        "a-web": "10.77.1.10"
+      }
+    },
+    {
+      "name": "b_back",
+      "subnet": "10.77.4.0/24",
+      "internal": true,
+      "containers": {
+        "b-db": "10.77.4.20",
+        "b-app": "10.77.4.10"
+      }
+    },
+    {
+      "name": "b_front",
+      "subnet": "10.77.3.0/24",
+      "internal": false,
+      "containers": {
+        "monitor": "10.77.3.50",
+        "b-app": "10.77.3.20",
+        "b-web": "10.77.3.10"
+      }
+    }
+  ]
+}

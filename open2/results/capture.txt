@@ -1,0 +1,30 @@
+tcpdump: data link type LINUX_SLL2
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+15:30:04.580572 eth1  Out IP 10.77.1.50.47056 > 10.77.1.10.80: Flags [S], seq 4117087767, win 64240, options [mss 1460,sackOK,TS val 3651917644 ecr 0,nop,wscale 7], length 0
+15:30:04.580611 eth1  In  IP 10.77.1.10.80 > 10.77.1.50.47056: Flags [S.], seq 263598312, ack 4117087768, win 65160, options [mss 1460,sackOK,TS val 1415476159 ecr 3651917644,nop,wscale 7], length 0
+15:30:04.580626 eth1  Out IP 10.77.1.50.47056 > 10.77.1.10.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 3651917644 ecr 1415476159], length 0
+15:30:04.580697 eth1  Out IP 10.77.1.50.47056 > 10.77.1.10.80: Flags [P.], seq 1:81, ack 1, win 502, options [nop,nop,TS val 3651917644 ecr 1415476159], length 80: HTTP: GET /health HTTP/1.1
+15:30:04.580712 eth1  In  IP 10.77.1.10.80 > 10.77.1.50.47056: Flags [.], ack 81, win 509, options [nop,nop,TS val 1415476159 ecr 3651917644], length 0
+15:30:04.580851 eth1  In  IP 10.77.1.10.80 > 10.77.1.50.47056: Flags [P.], seq 1:171, ack 81, win 509, options [nop,nop,TS val 1415476159 ecr 3651917644], length 170: HTTP: HTTP/1.1 200 OK
+15:30:04.580862 eth1  Out IP 10.77.1.50.47056 > 10.77.1.10.80: Flags [.], ack 171, win 501, options [nop,nop,TS val 3651917644 ecr 1415476159], length 0
+15:30:04.581051 eth1  Out IP 10.77.1.50.47056 > 10.77.1.10.80: Flags [F.], seq 81, ack 171, win 501, options [nop,nop,TS val 3651917644 ecr 1415476159], length 0
+15:30:04.581433 eth1  In  IP 10.77.1.10.80 > 10.77.1.50.47056: Flags [F.], seq 171, ack 82, win 509, options [nop,nop,TS val 1415476160 ecr 3651917644], length 0
+15:30:04.581442 eth1  Out IP 10.77.1.50.47056 > 10.77.1.10.80: Flags [.], ack 172, win 501, options [nop,nop,TS val 3651917645 ecr 1415476160], length 0
+15:30:04.587466 eth0  Out IP 10.77.3.50.41484 > 10.77.3.10.80: Flags [S], seq 2587738044, win 64240, options [mss 1460,sackOK,TS val 3348699790 ecr 0,nop,wscale 7], length 0
+15:30:04.587516 eth0  In  IP 10.77.3.10.80 > 10.77.3.50.41484: Flags [S.], seq 266680984, ack 2587738045, win 65160, options [mss 1460,sackOK,TS val 2509711128 ecr 3348699790,nop,wscale 7], length 0
+15:30:04.587526 eth0  Out IP 10.77.3.50.41484 > 10.77.3.10.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 3348699790 ecr 2509711128], length 0
+15:30:04.587589 eth0  Out IP 10.77.3.50.41484 > 10.77.3.10.80: Flags [P.], seq 1:81, ack 1, win 502, options [nop,nop,TS val 3348699790 ecr 2509711128], length 80: HTTP: GET /health HTTP/1.1
+15:30:04.587605 eth0  In  IP 10.77.3.10.80 > 10.77.3.50.41484: Flags [.], ack 81, win 509, options [nop,nop,TS val 2509711128 ecr 3348699790], length 0
+15:30:04.587647 eth0  In  IP 10.77.3.10.80 > 10.77.3.50.41484: Flags [P.], seq 1:171, ack 81, win 509, options [nop,nop,TS val 2509711128 ecr 3348699790], length 170: HTTP: HTTP/1.1 200 OK
+15:30:04.587664 eth0  Out IP 10.77.3.50.41484 > 10.77.3.10.80: Flags [.], ack 171, win 501, options [nop,nop,TS val 3348699790 ecr 2509711128], length 0
+15:30:04.587783 eth0  Out IP 10.77.3.50.41484 > 10.77.3.10.80: Flags [F.], seq 81, ack 171, win 501, options [nop,nop,TS val 3348699790 ecr 2509711128], length 0
+15:30:04.587827 eth0  In  IP 10.77.3.10.80 > 10.77.3.50.41484: Flags [F.], seq 171, ack 82, win 509, options [nop,nop,TS val 2509711128 ecr 3348699790], length 0
+15:30:04.587835 eth0  Out IP 10.77.3.50.41484 > 10.77.3.10.80: Flags [.], ack 172, win 501, options [nop,nop,TS val 3348699790 ecr 2509711128], length 0
+15:30:04.589072 eth1  Out IP 10.77.1.50 > 10.77.2.20: ICMP echo request, id 6, seq 1, length 64
+15:30:05.616419 eth1  Out IP 10.77.1.50 > 10.77.2.20: ICMP echo request, id 6, seq 2, length 64
+15:30:06.640444 eth1  Out IP 10.77.1.50 > 10.77.2.20: ICMP echo request, id 6, seq 3, length 64
+
+23 packets captured
+23 packets received by filter
+0 packets dropped by kernel

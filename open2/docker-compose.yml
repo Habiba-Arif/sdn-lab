@@ -1,0 +1,91 @@
+# Open Ended Lab 2 - Docker based network virtualization
+# Two isolated tenants (A and B), each with a 3-tier app:
+#   web (nginx) -> app (python) -> db (redis)
+# plus one shared monitoring container that can only see the web tiers.
+name: open2
+
+x-tools: &tools
+  build: ./tools
+  image: tenant-tools:1.0
+
+services:
+  # ---------------- Tenant A ----------------
+  a-db:
+    image: redis:7-alpine
+    container_name: a-db
+    command: ["redis-server", "--protected-mode", "no", "--save", ""]
+    networks:
+      a_back: { ipv4_address: 10.77.2.20 }
+
+  a-app:
+    <<: *tools
+    container_name: a-app
+    environment: { TENANT: "A", DB_HOST: "a-db" }
+    depends_on: [a-db]
+    networks:
+      a_front: { ipv4_address: 10.77.1.20 }
+      a_back:  { ipv4_address: 10.77.2.10 }
+
+  a-web:
+    image: nginx:alpine
+    container_name: a-web
+    ports: ["8081:80"]
+    volumes: ["./web/a.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on: [a-app]
+    networks:
+      a_front: { ipv4_address: 10.77.1.10 }
+
+  # ---------------- Tenant B ----------------
+  b-db:
+    image: redis:7-alpine
+    container_name: b-db
+    command: ["redis-server", "--protected-mode", "no", "--save", ""]
+    networks:
+      b_back: { ipv4_address: 10.77.4.20 }
+
+  b-app:
+    <<: *tools
+    container_name: b-app
+    environment: { TENANT: "B", DB_HOST: "b-db" }
+    depends_on: [b-db]
+    networks:
+      b_front: { ipv4_address: 10.77.3.20 }
+      b_back:  { ipv4_address: 10.77.4.10 }
+
+  b-web:
+    image: nginx:alpine
+    container_name: b-web
+    ports: ["8082:80"]
+    volumes: ["./web/b.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on: [b-app]
+    networks:
+      b_front: { ipv4_address: 10.77.3.10 }
+
+  # ---------------- Shared monitoring ----------------
+  monitor:
+    <<: *tools
+    container_name: monitor
+    command: ["tail", "-f", "/dev/null"]
+    networks:
+      a_front: { ipv4_address: 10.77.1.50 }
+      b_front: { ipv4_address: 10.77.3.50 }
+
+networks:
+  a_front:
+    name: a_front
+    labels: { lab: open2 }
+    ipam: { config: [ { subnet: 10.77.1.0/24 } ] }
+  a_back:
+    name: a_back
+    internal: true            # no route to the outside world
+    labels: { lab: open2 }
+    ipam: { config: [ { subnet: 10.77.2.0/24 } ] }
+  b_front:
+    name: b_front
+    labels: { lab: open2 }
+    ipam: { config: [ { subnet: 10.77.3.0/24 } ] }
+  b_back:
+    name: b_back
+    internal: true
+    labels: { lab: open2 }
+    ipam: { config: [ { subnet: 10.77.4.0/24 } ] }
