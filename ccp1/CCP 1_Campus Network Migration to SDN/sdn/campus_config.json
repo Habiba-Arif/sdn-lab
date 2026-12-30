@@ -1,0 +1,22 @@
+{
+  "gateway_mac": "00:00:00:00:fe:fe",
+  "departments": {
+    "CS":    {"vlan": 10, "subnet": "192.168.10.0", "mask": "255.255.255.0", "gateway": "192.168.10.1"},
+    "EE":    {"vlan": 20, "subnet": "192.168.20.0", "mask": "255.255.255.0", "gateway": "192.168.20.1"},
+    "ADMIN": {"vlan": 30, "subnet": "192.168.30.0", "mask": "255.255.255.0", "gateway": "192.168.30.1"}
+  },
+  "allowed_pairs": [["CS", "EE"], ["CS", "ADMIN"], ["EE", "ADMIN"]],
+  "hosts": {
+    "cs1": {"dept": "CS",    "ip": "192.168.10.11", "mac": "00:00:00:00:10:11", "switch": 2, "port": 1},
+    "ee1": {"dept": "EE",    "ip": "192.168.20.21", "mac": "00:00:00:00:20:21", "switch": 2, "port": 2},
+    "ad1": {"dept": "ADMIN", "ip": "192.168.30.31", "mac": "00:00:00:00:30:31", "switch": 2, "port": 3},
+    "cs2": {"dept": "CS",    "ip": "192.168.10.12", "mac": "00:00:00:00:10:12", "switch": 3, "port": 1},
+    "ee2": {"dept": "EE",    "ip": "192.168.20.22", "mac": "00:00:00:00:20:22", "switch": 3, "port": 2},
+    "ad2": {"dept": "ADMIN", "ip": "192.168.30.32", "mac": "00:00:00:00:30:32", "switch": 3, "port": 3}
+  },
+  "switches": {"1": "SW-CORE", "2": "SW1", "3": "SW2"},
+  "switch_links": [
+    {"a": 1, "a_port": 1, "b": 2, "b_port": 4},
+    {"a": 1, "a_port": 2, "b": 3, "b_port": 4}
+  ]
+}

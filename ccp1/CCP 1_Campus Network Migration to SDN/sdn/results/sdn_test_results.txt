@@ -1,0 +1,60 @@
+=== S1  Controller connected: {"blocked": [], "isolated": [], "switches": [1, 2, 3]}
+PASS  controller reports switches 1,2,3
+
+=== S2  Connectivity matrix (all departments, authorised policy)
+       cs1  cs2  ee1  ee2  ad1  ad2 
+cs1    -    OK   OK   OK   OK   OK  
+cs2    OK   -    OK   OK   OK   OK  
+ee1    OK   OK   -    OK   OK   OK  
+ee2    OK   OK   OK   -    OK   OK  
+ad1    OK   OK   OK   OK   -    OK  
+ad2    OK   OK   OK   OK   OK   -   
+PASS  all 30 host pairs reachable
+
+=== S3  Broadcast scope: ARP requests that reached hosts (cold caches)
+ARP who-has seen per host (cs1 = its own requests): {'cs1': 0, 'cs2': 0, 'ee1': 0, 'ee2': 0, 'ad1': 0, 'ad2': 0}
+Total ARP broadcast frames delivered to hosts: 0 (legacy: 17 visible events for one ARP)
+PASS  no ARP broadcast reached any host
+
+=== S4  Round-trip time, ping -c 20
+--- cs1 -> cs2
+20 packets transmitted, 20 received, 0% packet loss, time 19492ms
+rtt min/avg/max/mdev = 0.490/0.660/0.749/0.062 ms
+TTL of replies: 64
+--- cs1 -> ee1
+20 packets transmitted, 20 received, 0% packet loss, time 19453ms
+rtt min/avg/max/mdev = 0.313/0.430/0.518/0.061 ms
+TTL of replies: 63
+
+=== S5  Policy change: BLOCK department EE from the controller (1 command, 0 switch logins)
+PUT /policy/block/EE -> {"blocked": ["EE"], "isolated": [], "switches": [1, 2, 3]}
+Controller call returned after 0.012 s; first failed ee1->cs1 ping after 1.017 s
+PASS  ee1 -> cs1 blocked
+PASS  cs1 -> ee2 blocked (both directions)
+PASS  ee1 -> ee2 still works (same department)
+PASS  cs1 -> ad1 unaffected
+PASS  cs1 -> cs2 unaffected
+RESTORE: DELETE returned after 0.011 s; first successful ee1->cs1 ping after 0.014 s
+PASS  ee1 -> cs1 restored
+
+=== S6  Isolate department EE completely (same effect as legacy Method B)
+PUT /policy/isolate/EE returned after 0.013 s
+PASS  ee1 -> ee2 blocked while isolated
+PASS  ee2 -> ad1 blocked while isolated
+PASS  cs1 -> cs2 unaffected
+RESTORE: ee1 -> ee2 first success after 0.012 s
+PASS  EE restored after isolate
+
+=== S7  Policy independence: block ADMIN, restore, state is clean
+PASS  cs1 -> ad2 blocked
+PASS  cs1 -> ee1 still works
+RESTORE: cs1 -> ad2 first success after 1.004 s
+PASS  cs1 -> ad2 restored
+final policy state: {"blocked": [], "isolated": [], "switches": [1, 2, 3]}
+
+=== S8  Flow counts installed by the controller (read only)
+s1: 14 flow entries
+s2: 26 flow entries
+s3: 26 flow entries
+
+RESULT: 16 passed, 0 failed
